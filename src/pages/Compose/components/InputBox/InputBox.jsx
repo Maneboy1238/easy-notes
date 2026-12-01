@@ -163,14 +163,14 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
       <button
         onClick={handleSaveNote}
         disabled={checkIfInputIsEmpty()}
-        className="ml-auto disabled:opacity-50"
+        className="ml-auto fixed right-10 bottom-10 disabled:opacity-50"
       >
         <LuArrowUp
           style={{
             background: currentColor.mid,
             color: currentColor.dark
           }}
-          className="icon"
+          className="icon size-14"
         />
       </button>
     </div>
