@@ -18,7 +18,7 @@ export default function Compose({ notes, setNotes }) {
 
   return (
     <div
-      className="page-layout"
+      className="page-layout gap-0"
       style={{
         background: currentColor.light
       }}
@@ -42,7 +42,11 @@ export default function Compose({ notes, setNotes }) {
             />
           </button>
         ) : (
-          <button className="w-fit" onClick={() => setShowStickerLibrary(true)}>
+          <button
+            style={{
+              color: currentColor.dark
+            }}
+            className="w-fit flex items-center gap-2 font-bold text-base" onClick={() => setShowStickerLibrary(true)}>
             <LuImagePlus
               style={{
                 background: currentColor.mid,
@@ -50,6 +54,7 @@ export default function Compose({ notes, setNotes }) {
               }}
               className="icon"
             />
+            Add a sticker
           </button>
         )}
 

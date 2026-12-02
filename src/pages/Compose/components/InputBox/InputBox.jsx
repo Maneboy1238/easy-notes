@@ -85,7 +85,7 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
       style={{
         position: currentMode === mode.EDIT && 'relative',
       }}
-      className="flex flex-col gap-4 mt-0 pt-0 mb-2 w-full flex-1"
+      className="flex flex-col gap-4 mt-0 pt-2 mb-2 w-full flex-1"
       ref={inputContainerRef}
     >
       {currentMode === mode.EDIT && noteSticker.length > 0 ? (

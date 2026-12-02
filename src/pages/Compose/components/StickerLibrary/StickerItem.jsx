@@ -15,15 +15,13 @@ export function StickerItem({ sticker }) {
 
     const referenceDimension = referenceRef.current.getBoundingClientRect();
     const stickerDimension = stickerRef.current.getBoundingClientRect();
+    const stickerCenterY = stickerDimension.top + stickerDimension.top / 2
 
-    const isInside = stickerDimension.top > referenceDimension.top;
+    const isInside = stickerCenterY > referenceDimension.top;
     if (isInside) {
       const { top, left } = calculateStickerDimensionsRelativeToAContainer({ sticker: stickerRef.current, container: referenceRef.current })
       saveSticker({ top, left })
-    } else {
-      console.log('the sticker is not inside')
     }
-
   }
 
   function saveSticker({ top, left }) {
@@ -55,7 +53,13 @@ export function StickerItem({ sticker }) {
   }
 
   return (
+
     <MotionSticker
+      style={{
+        touchAction: "none",
+        userSelect: "none",
+        WebkitUserSelect: "none"
+      }}
       ref={stickerRef}
       sticker={sticker}
       mode={mode.LIBRARY}
