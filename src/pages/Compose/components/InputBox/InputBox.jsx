@@ -85,7 +85,7 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
       style={{
         position: currentMode === mode.EDIT && 'relative',
       }}
-      className="flex flex-col gap-4 mt-0 pt-2 mb-2 w-full flex-1"
+      className="flex flex-col gap-4 mt-0 pt-0 mb-2 w-full flex-1"
       ref={inputContainerRef}
     >
       {currentMode === mode.EDIT && noteSticker.length > 0 ? (
@@ -163,7 +163,7 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
       <button
         onClick={handleSaveNote}
         disabled={checkIfInputIsEmpty()}
-        className="ml-auto fixed right-10 bottom-10 disabled:opacity-50"
+        className="ml-auto fixed right-5 lg:right-10 bottom-10 disabled:opacity-50"
       >
         <LuArrowUp
           style={{

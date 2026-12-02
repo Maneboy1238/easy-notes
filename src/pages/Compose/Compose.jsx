@@ -18,7 +18,7 @@ export default function Compose({ notes, setNotes }) {
 
   return (
     <div
-      className="page-layout gap-0"
+      className="page-layout"
       style={{
         background: currentColor.light
       }}
