@@ -34,7 +34,7 @@ export default function Home({ notes, setNotes }) {
       {notes.length > 0 && (
         <>
           <button
-            className="fixed bottom-10 right-10 z-40"
+            className="fixed bottom-10 right-5 lg:right-10 z-40"
             onClick={() => navigate('/note/compose')}>
             <LuPlus className="icon size-14 bg-zinc-100 dark:bg-zinc-600 dark:stroke-zinc-100 shadow-lg" />
           </button>

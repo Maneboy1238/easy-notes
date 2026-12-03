@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react"
 import { InputSticker } from "./InputSticker"
 import { input, mode } from "../../../../constants/constants"
 import { LuArrowUp } from "react-icons/lu"
+import { randomRotation } from "../../../../utils/calculate.js"
 
 export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, notes, inputContainerRef, noteSticker, setNoteSticker }) {
   const [headerInput, setHeaderInput] = useState('')
@@ -60,6 +61,7 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
           body: bodyInput,
           color: currentColor,
           sticker,
+          rotate: randomRotation(),
           createdAt: Date.now()
         }
       ])

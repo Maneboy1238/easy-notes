@@ -5,5 +5,5 @@ export function calculateStickerTopAndLeftValues(stickerRef, inputContainerRef) 
 }
 
 export function randomRotation() {
-  return Math.floor(Math.random() * 21) - 10
+  return Math.floor(Math.random() * 31) - 15
 }
