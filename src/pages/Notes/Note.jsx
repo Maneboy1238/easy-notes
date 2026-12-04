@@ -11,7 +11,14 @@ export default function Note({ setNotes, notes }) {
   return (
     <section
       style={{ background: note.color.light }}
-      className="page-layout">
+      className="page-layout relative">
+      <div className="absolute hidden right-4 top-4 bg-zinc-100/40 dark:bg-zinc-900/40 backdrop-blur-md px-4 py-1.5 w-48 flex flex-col justify-center gap-2 rounded-lg">
+        <p className="text-center text-base dark:text-white">Are you sure you want to delete this note ?</p>
+        <div className="flex justify-between">
+          <button className="text-white">Back</button>
+          <button className="text-red-500 font-bold">Delete</button>
+        </div>
+      </div>
       <div className="w-full flex justify-between items-center mb-4">
         <Link
           className="w-max"

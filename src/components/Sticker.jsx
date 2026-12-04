@@ -19,7 +19,12 @@ export const Sticker = forwardRef(({ sticker, mode, handleDeleteSticker }, ref) 
         </button>
       )}
       <img
+        style={{
+          WebkitTouchCallout: "none"
+        }}
         ref={ref}
+        draggable={false}
+        onContextMenu={e => e.preventDefault()}
         src={sticker?.src}
         className="w-full h-full object-contain"
       />
