@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { motion } from "motion/react";
+import { motion, useAnimation } from "motion/react";
 import { Sticker } from "../../../../components/Sticker";
 import { useStickerContext } from "../../../../hooks/useStickerContext";
 import { calculateStickerDimensionsRelativeToAContainer, mode } from "../../../../constants/constants";
@@ -15,11 +15,12 @@ const DRAG_STYLE = {
 
 export function StickerItem({ sticker }) {
   const stickerRef = useRef(null);
+  const controls = useAnimation();
   const { setSticker, inputContainerRef: referenceRef } = useStickerContext();
 
   const memoizedStyle = useMemo(() => DRAG_STYLE, []);
 
-  function handleDragEnd() {
+  async function handleDragEnd() {
     if (!referenceRef.current || !stickerRef.current) return;
 
     const referenceDimension = referenceRef.current.getBoundingClientRect();
@@ -27,12 +28,19 @@ export function StickerItem({ sticker }) {
     const stickerCenterY = stickerDimension.top + stickerDimension.height / 2;
 
     const isInside = stickerCenterY > referenceDimension.top;
+
     if (isInside) {
       const { top, left } = calculateStickerDimensionsRelativeToAContainer({
         sticker: stickerRef.current,
         container: referenceRef.current,
       });
       saveSticker({ top, left });
+    } else {
+      await controls.start({
+        x: 0,
+        y: 0,
+        transition: { type: "spring", stiffness: 400, damping: 30 },
+      });
     }
   }
 
@@ -51,6 +59,7 @@ export function StickerItem({ sticker }) {
   return (
     <MotionSticker
       ref={stickerRef}
+      animate={controls}
       style={memoizedStyle}
       sticker={sticker}
       mode={mode.LIBRARY}
