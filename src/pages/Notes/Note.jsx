@@ -25,7 +25,7 @@ export default function Note({ setNotes, notes }) {
       className="page-layout relative">
       {showModal && (
 
-        <div className='absolute z-50 inset-0 grid place-content-center dark:bg-zinc-900/90 bg-zinc-100/70'>
+        <div className='fixed z-50 inset-0 grid place-content-center dark:bg-zinc-900/90 bg-zinc-100/70'>
           <div className="bg-zinc-100 bg-linear-to-b from-zinc-100 to-zinc-200 to-95% dark:from-zinc-800  dark:to-zinc-900 dark:to-30% shadow-lg p-4 flex flex-col gap-2 rounded-lg">
             <h2 className="text-base dark:text-white font-bold">Delete this note?</h2>
             <p className="dark:text-white text-sm">This note will be deleted permanently</p>
