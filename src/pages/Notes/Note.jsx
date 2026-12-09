@@ -1,24 +1,45 @@
-import { Link, useParams } from "react-router";
+import { useState } from "react"
+import { Link, useParams, useNavigate } from "react-router";
 import { DelBtn } from "../../components/DelBtn";
 import { EditBtn } from "../../components/EditBtn"
 import { Sticker } from "../../components/Sticker";
 import { LuArrowLeft } from "react-icons/lu";
 import { mode } from "../../constants/constants"
 export default function Note({ setNotes, notes }) {
+  const [showModal, setShowModal] = useState(false)
+  const navigate = useNavigate()
   const { noteId } = useParams()
   const note = notes.find(note => noteId === note.id);
+
+
+  function handleDeleteNote() {
+    setNotes(prev => {
+      return prev.filter(note => note.id !== noteId)
+    })
+    navigate('/')
+  }
 
   return (
     <section
       style={{ background: note.color.light }}
       className="page-layout relative">
-      <div className="absolute hidden right-4 top-4 bg-zinc-100/40 dark:bg-zinc-900/40 backdrop-blur-md px-4 py-1.5 w-48 flex flex-col justify-center gap-2 rounded-lg">
-        <p className="text-center text-base dark:text-white">Are you sure you want to delete this note ?</p>
-        <div className="flex justify-between">
-          <button className="text-white">Back</button>
-          <button className="text-red-500 font-bold">Delete</button>
+      {showModal && (
+
+        <div className='absolute z-50 inset-0 grid place-content-center dark:bg-zinc-900/90 bg-zinc-100/70'>
+          <div className="bg-zinc-100 bg-linear-to-b from-zinc-100 to-zinc-200 to-95% dark:from-zinc-800  dark:to-zinc-900 dark:to-30% shadow-lg p-4 flex flex-col gap-2 rounded-lg">
+            <h2 className="text-base dark:text-white font-bold">Delete this note?</h2>
+            <p className="dark:text-white text-sm">This note will be deleted permanently</p>
+            <div className="flex justify-between mt-4">
+              <button
+                onClick={() => setShowModal(false)}
+                className="dark:text-white dark:bg-zinc-700 cursor-pointer bg-zinc-300 py-1 px-2 rounded-md">Back</button>
+              <button
+                onClick={handleDeleteNote}
+                className="dark:text-white bg-red-400 py-1 px-2 cursor-pointer rounded-md font-bold">Delete</button>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
       <div className="w-full flex justify-between items-center mb-4">
         <Link
           className="w-max"
@@ -37,8 +58,7 @@ export default function Note({ setNotes, notes }) {
             }}
           />
           <DelBtn
-            setNotes={setNotes}
-            noteId={noteId}
+            setShowModal={setShowModal}
             color={{
               font: note.color.dark,
               background: note.color.mid

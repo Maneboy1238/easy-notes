@@ -1,16 +1,8 @@
 import { LuTrash2 } from "react-icons/lu"
-import { useNavigate } from "react-router"
 
-export function DelBtn({ setNotes, noteId, color }) {
-  const navigate = useNavigate()
-  function handleDeleteNote() {
-    setNotes(prev => {
-      return prev.filter(note => note.id !== noteId)
-    })
-    navigate('/')
-  }
+export function DelBtn({ setShowModal, color }) {
   return (
-    <button onClick={handleDeleteNote}>
+    <button onClick={() => setShowModal(true)}>
       <LuTrash2
         style={{
           stroke: color?.font,
