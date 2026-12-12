@@ -54,7 +54,6 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
       const generateId = crypto.randomUUID()
       noteIdRef.current = generateId
       setNotes(prev => [
-        ...prev,
         {
           id: generateId,
           head: headerInput,
@@ -63,7 +62,8 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
           sticker,
           rotate: randomRotation(),
           createdAt: Date.now()
-        }
+        },
+        ...prev,
       ])
     }
 
@@ -87,7 +87,7 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
       style={{
         position: currentMode === mode.EDIT && 'relative',
       }}
-      className="flex flex-col gap-4 mt-0 pt-0 mb-2 w-full flex-1"
+      className="flex flex-col gap-4 mt-0 pt-0 w-full flex-1"
       ref={inputContainerRef}
     >
       {currentMode === mode.EDIT && noteSticker.length > 0 ? (
@@ -119,27 +119,27 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
         <div
           style={{
             color: currentColor.dark,
-            opacity: 0.5
+            opacity: headerInput <= 0 && 0.5
           }}
-          className="ml-auto"
+          className="ml-auto text-sm"
         >
           <span
             style={{
               color: headerInput.length >= input.maxHeaderLength - 10 && 'red',
-              fontWeight: headerInput.length >= input.maxHeaderLength - 10 && 'bold'
             }}
+            className="font-bold"
           >{headerInput.length}</span>
           /{input.maxHeaderLength}</div>
 
       </div>
-      <div className="textbox-container min-h-[50vh] md:min-h-[40vh]">
+      <div className="textbox-container flex-1">
         <textarea
           ref={bodyInputRef}
           style={{
             color: currentColor.dark,
             scrollbarWidth: "none"
           }}
-          className="text-lg special-font textbox h-full"
+          className="text-lg special-font textbox flex-1"
           maxLength={input.maxBodyLength}
           value={bodyInput}
           placeholder="start writing..."
@@ -149,15 +149,15 @@ export function InputBox({ sticker, currentColor, setCurrentColorId, setNotes, n
         <div
           style={{
             color: currentColor.dark,
-            opacity: 0.5
+            opacity: bodyInput <= 0 && 0.5
           }}
-          className="ml-auto"
+          className="ml-auto text-sm"
         >
           <span
             style={{
               color: bodyInput.length >= input.maxBodyLength - 10 && 'red',
-              fontWeight: bodyInput.length >= input.maxBodyLength - 10 && 'bold'
             }}
+            className="font-bold"
           >{bodyInput.length}</span>
           /{input.maxBodyLength}</div>
 

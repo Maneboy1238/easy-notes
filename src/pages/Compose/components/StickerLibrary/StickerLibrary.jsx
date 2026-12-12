@@ -10,7 +10,7 @@ export function StickerLibrary({ noteSticker, currentColor }) {
       style={{
         background: currentColor.mid
       }}
-      className="flex flex-col gap-4 p-2 rounded-lg relative">
+      className="flex flex-col gap-4 py-2.5 px-4 rounded-lg relative mb-4">
       <h2
         style={{
           color: currentColor.dark

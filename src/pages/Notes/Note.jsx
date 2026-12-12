@@ -5,7 +5,9 @@ import { EditBtn } from "../../components/EditBtn"
 import { Sticker } from "../../components/Sticker";
 import { LuArrowLeft } from "react-icons/lu";
 import { mode } from "../../constants/constants"
+import { useScrollToTop } from "../../hooks/useScrollToTop";
 export default function Note({ setNotes, notes }) {
+  useScrollToTop()
   const [showModal, setShowModal] = useState(false)
   const navigate = useNavigate()
   const { noteId } = useParams()

@@ -5,8 +5,10 @@ import { ColorPicker } from "./components/ColorPicker/ColorPicker";
 import { InputBox } from "./components/InputBox/InputBox";
 import { StickerLibrary } from "./components/StickerLibrary/StickerLibrary";
 import { colors } from "./components/ColorPicker/ color.js";
+import { useScrollToTop } from "../../hooks/useScrollToTop.js";
 
 export default function Compose({ notes, setNotes }) {
+  useScrollToTop()
   const [currentColorId, setCurrentColorId] = useState('1');
   const [sticker, setSticker] = useState([]);
   const [noteSticker, setNoteSticker] = useState([])
@@ -18,7 +20,7 @@ export default function Compose({ notes, setNotes }) {
 
   return (
     <div
-      className="page-layout"
+      className="page-layout pb-26 overflow-hidden"
       style={{
         background: currentColor.light
       }}

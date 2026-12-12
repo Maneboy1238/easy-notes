@@ -3,8 +3,10 @@ import { Notes } from "./components/Notes";
 import { currentDayAbbr } from "../../utils/date";
 import { LuPlus } from "react-icons/lu";
 import Ghost from "../../assets/ghost.svg"
+import { useScrollToTop } from "../../hooks/useScrollToTop";
 
 export default function Home({ notes, setNotes }) {
+  useScrollToTop()
   const navigate = useNavigate()
   return (
     <section className="page-layout items-center">
