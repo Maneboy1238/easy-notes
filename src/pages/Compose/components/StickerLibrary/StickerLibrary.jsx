@@ -6,7 +6,11 @@ import { stickerCollections } from "./stickerData";
 const MotionArrowDown = motion.create(LuArrowDown)
 export function StickerLibrary({ noteSticker, currentColor }) {
   return (
-    <div className="flex flex-col gap-4 elative">
+    <div
+      style={{
+        background: currentColor.mid
+      }}
+      className="flex flex-col gap-4 p-2 rounded-lg relative">
       <h2
         style={{
           color: currentColor.dark
